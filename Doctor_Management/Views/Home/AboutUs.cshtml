@@ -1,0 +1,546 @@
+﻿
+@{
+    ViewBag.Title = "AboutUs";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - MedConnect</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00A859;
+            --primary-dark: #0B6E4F;
+            --secondary: #4CB5F5;
+            --light-bg: #F8FAFC;
+            --dark-text: #333333;
+            --light-text: #6C757D;
+            --white: #FFFFFF;
+            --border-color: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-text);
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 168, 89, 0.9), rgba(11, 110, 79, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23F0F7F4"/><path d="M0 0L100 100" stroke="%23ffffff" stroke-width="1" stroke-opacity="0.1"/><path d="M100 0L0 100" stroke="%23ffffff" stroke-width="1" stroke-opacity="0.1"/></svg>');
+            background-size: cover;
+            padding: 5rem 0;
+            color: white;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 2rem 0 4rem;
+        }
+
+        .about-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            height: 100%;
+            transition: transform 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: rgba(0, 168, 89, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Team Section */
+        .team-member {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 5px solid var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(rgba(0, 168, 89, 0.9), rgba(11, 110, 79, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23F0F7F4"/><path d="M0 0L100 100" stroke="%23ffffff" stroke-width="1" stroke-opacity="0.1"/><path d="M100 0L0 100" stroke="%23ffffff" stroke-width="1" stroke-opacity="0.1"/></svg>');
+            background-size: cover;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+            padding: 0 2rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 3rem;
+        }
+
+        .timeline-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            background-color: var(--white);
+            transform: rotate(45deg);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            border: 4px solid var(--white);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        /* Values Section */
+        .value-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-radius: 10px;
+            background-color: var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            height: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive Adjustments */
+        @@media (max-width: 768px) {
+            .page-header {
+                padding: 3rem 0;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 20px;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold">About MedConnect</h1>
+            <p class="lead">Transforming healthcare through innovation and compassion</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Our Story</h2>
+                    <p>What started as a small team of passionate healthcare professionals and technologists has grown into a leading healthcare platform serving millions of patients across the country.</p>
+                    <p>We believe that everyone deserves access to quality healthcare, and we're committed to breaking down barriers between patients and providers through innovative technology and compassionate service.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='300' viewBox='0 0 500 300'><rect width='500' height='300' fill='%23f8f9fa'/><circle cx='250' cy='150' r='100' fill='%2300A859' opacity='0.2'/><path d='M200 150h100m-50-50v100' stroke='%2300A859' stroke-width='10'/></svg>" class="img-fluid rounded" alt="Healthcare Team">
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <div class="col-lg-4 mb-4">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To create a world where quality healthcare is accessible to everyone, regardless of location or circumstance.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>To connect patients with healthcare providers through innovative technology that simplifies the appointment process.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Our Promise</h3>
+                        <p>To provide compassionate care and support throughout your healthcare journey, from booking to recovery.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section rounded-3 mb-5">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="500">0</div>
+                                <div class="stat-label">Doctors</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="50">0</div>
+                                <div class="stat-label">Specialties</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="100000">0</div>
+                                <div class="stat-label">Patients</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="12">0</div>
+                                <div class="stat-label">Years</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <h2 class="text-center mb-5">Our Leadership Team</h2>
+            <div class="row mb-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23f8f9fa'/><circle cx='75' cy='60' r='35' fill='%2300A859'/><rect x='40' y='105' width='70' height='30' fill='%2300A859'/></svg>" class="team-img" alt="Dr. Prakhar Pandey">
+                        <h4>Dr. Prakhar Pandey</h4>
+                        <p class="text-primary">CEO & Founder</p>
+                        <p>Board-certified physician with 15+ years of experience</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23f8f9fa'/><circle cx='75' cy='60' r='35' fill='%2300A859'/><rect x='40' y='105' width='70' height='30' fill='%2300A859'/></svg>" class="team-img" alt="Michael Chen">
+                        <h4>Dr. Prabhat Pandey</h4>
+                        <p class="text-primary">CTO</p>
+                        <p>Technology innovator with expertise in healthcare systems</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23f8f9fa'/><circle cx='75' cy='60' r='35' fill='%2300A859'/><rect x='40' y='105' width='70' height='30' fill='%2300A859'/></svg>" class="team-img" alt="Dr. Emily Rodriguez">
+                        <h4>Dr. Abeer Pandey</h4>
+                        <p class="text-primary">Medical Director</p>
+                        <p>Specialist in patient care quality and safety</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-member">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='/' width='150' height='150' viewBox='0 0 150 150'><rect width='150' height='150' fill='%23f8f9fa'/><circle cx='75' cy='60' r='35' fill='%2300A859'/><rect x='40' y='105' width='70' height='30' fill='%2300A859'/></svg>" class="team-img" alt="James Wilson">
+                        <h4>Rampat Harami</h4>
+                        <p class="text-primary">Operations Director</p>
+                        <p>Expert in healthcare administration and patient experience</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Values Section -->
+            <h2 class="text-center mb-5">Our Values</h2>
+            <div class="row mb-5">
+                <div class="col-lg-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Patient-Centered</h4>
+                        <p>We put patients at the heart of everything we do, ensuring their needs are always our top priority.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Innovation</h4>
+                        <p>We continuously seek new ways to improve healthcare delivery through technology and process innovation.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Integrity</h4>
+                        <p>We maintain the highest ethical standards in all our interactions and operations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Section -->
+            @*<h2 class="text-center mb-5">Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>2010</h4>
+                        <p>MedConnect founded by Dr. Sarah Johnson with a vision to revolutionize healthcare access.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>2012</h4>
+                        <p>Launched our first online appointment booking platform with 50 healthcare providers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>2015</h4>
+                        <p>Expanded to serve 10,000 patients and introduced our mobile app for easier access.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>2018</h4>
+                        <p>Partnered with major hospitals and introduced telehealth services.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>2020</h4>
+                        <p>Played a crucial role in healthcare delivery during the pandemic, facilitating remote consultations.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>2023</h4>
+                        <p>Now serving over 100,000 patients with a network of 500+ healthcare providers.</p>
+                    </div>
+                </div>
+            </div>*@
+        </div>
+    </section>
+
+  
+
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Animate statistics counter
+        $(document).ready(function() {
+            $('.stat-number').each(function() {
+                $(this).prop('Counter', 0).animate({
+                    Counter: $(this).data('count')
+                }, {
+                    duration: 2000,
+                    easing: 'swing',
+                    step: function(now) {
+                        if ($(this).data('count') > 1000) {
+                            $(this).text(Math.ceil(now).toLocaleString());
+                        } else {
+                            $(this).text(Math.ceil(now));
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

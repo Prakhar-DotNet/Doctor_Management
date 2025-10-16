@@ -1,0 +1,49 @@
+﻿@model AppointmentViewModel
+@{
+    ViewBag.Title = "MyAppointments";
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+}
+
+<section class="py-5 bg-light" id="doctors" style="padding-left:300px">
+    <div class="container">
+       
+
+            <div class="row">
+                <div class="col-md-5 mb-4">
+                    <div class="card doctor-card shadow-sm h-100 ">
+                        <div class="card-header bg-success text-white mb-5">
+                            <h4>Book Appointments</h4>
+                        </div>
+                        <h4 class="mt-1 ms-3">Doctor Details</h4>
+                        <img src="@Url.Content(Model.ProfileImage)" class="ms-3" style="width:100px;height:100px;" />
+                        <p class="ms-3"><b>Name:</b> @Model.DoctorName</p>
+                        <p class="ms-3"><b>Specialty:</b>@Model.Specialty</p>
+                        <p class="ms-3"><b>Experience:</b> @Model.Experience Years</p>
+                        <p class="ms-3"><b>Contact:</b> @Model.Contact</p>
+                        <p class="ms-3"><b>Location:</b> @Model.Location</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row ps-3" id="doctors">
+            <div class="col-md-5 mb-4">
+                <div class="card doctor-card shadow-sm h-100">
+                    @using (Html.BeginForm("BookAppointment", "Patient", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(m => m.DoctorId)
+
+                        <div class="form-group">
+                            <label>Appointment Date</label>
+                            <input type="date" name="AppointmentDate" class="form-control mt-2" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary mt-4">Confirm Appointment</button>
+                    }
+                </div>
+            </div>
+        </div>
+</section>
+
+

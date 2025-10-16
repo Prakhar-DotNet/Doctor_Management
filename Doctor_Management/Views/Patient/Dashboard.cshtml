@@ -1,0 +1,203 @@
+﻿
+@*@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}*@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Doctor Appointment</title>
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background-color: #00A859;
+            padding-top: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 240px;
+            color: #fff;
+        }
+
+            .sidebar a {
+                color: #fff;
+                text-decoration: none;
+                display: block;
+                padding: 10px 20px;
+                border-radius: 8px;
+                margin: 5px 10px;
+            }
+
+                .sidebar a:hover, .sidebar a.active {
+                    background-color: #0B6E4F;
+                }
+
+        .content {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        .navbar {
+            background-color: #fff;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+        }
+
+        .table thead {
+            background-color: #00A859;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4 class="text-center mb-4 fw-bold">DocCare</h4>
+        <a href="/Patient/Dashboard" class="active"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+        <a href="/Patient/MyAppointments"><i class="bi bi-calendar-check me-2"></i> My Appointments</a>
+        <a href="/Patient/MyProfile"><i class="bi bi-person-circle me-2"></i> Profile</a>
+        <a href="/Patient/BookAppointment"><i class="bi bi-gear me-2"></i> Book Appointment</a>
+        <a href="/Patient/TopDoctors"><i class="bi bi-gear me-2"></i> Top Doctors</a>
+        @*<a href="#"><i class="bi bi-gear me-2"></i> Top Doctors</a>*@
+        <a href="/Account/Logout"><i class="bi bi-person-circle me-2"></i> Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg mb-4 accordion">
+            <div class="container-fluid text-center">
+
+                <h2 class="text-center" style="padding-left:120px">Your Dashboard</h2>
+
+                <ul class="navbar-nav mb-2 mb-lg-0">
+
+                    <li class="container mt-1">
+                        @if (Session["UserName"] != null)
+                        {
+                            <span>Hello, @Session["UserName"]</span>
+                            <p style="font-size:10px">Email:  @Session["UserEmail"]</p>
+                        }
+
+                        <a href="/Account/Logout" class="btn btn-danger mt-1">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Dashboard Stats -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <i class="bi bi-calendar-event fs-1 text-primary"></i>
+                    <h5 class="fw-bold mt-2">Total</h5>
+                    <p class="text-primary">@ViewBag.TotalAppointments</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <i class="bi bi-check-circle fs-1 text-success"></i>
+                    <h5 class="fw-bold mt-2">Completed</h5>
+                    <p class="text-success">@ViewBag.CompletedAppointments</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <i class="bi bi-x-circle fs-1 text-danger"></i>
+                    <h5 class="fw-bold mt-2">Cancelled</h5>
+                    <p class="text-danger">@ViewBag.CancelledAppointments</p>
+                </div>
+            </div>
+        </div>
+        <Doctor_Management.Models.ViewModel.AppointmentViewModel>
+            
+            <!-- Appointment Table -->
+            <div class="container mt-5">
+                <div class="row">
+                    <div class="col-md-10 offset-md-1" >
+                        <div class="card shadow">
+                            <div class="card-header bg-success text-white w-100">
+                                <h4>My Appointments</h4>
+                            </div>
+                            <div class="card-body">
+                                @if (Model != null && Model.Count > 0)
+                                {
+                                    <table class="table table-bordered table-striped">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Doctor</th>
+                                                <th>Specialty</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var appt in Model)
+                                            {
+                                                string badgeClass = "bg-secondary";
+                                                if (appt.Status == "Pending")
+                                                {
+                                                    badgeClass = "bg-warning text-dark";
+                                                }
+                                                else if (appt.Status == "Processing") { badgeClass = "bg-info text-dark"; }
+                                                else if (appt.Status == "Completed") { badgeClass = "bg-success"; }
+                                                else if (appt.Status == "Cancelled") { badgeClass = "bg-danger"; }
+                                                else if (appt.Status == "Cancelled") { badgeClass = "bg-danger"; }
+
+                                                <tr>
+                                                    <td>@appt.DoctorName</td>
+                                                    <td>@appt.Specialty</td>
+                                                    <td>@appt.AppointmentDate</td>
+                                                    <td><span class="badge @badgeClass">@appt.Status</span></td>
+                                                    <td>
+                                                        @if (appt.Status != "Cancelled" && appt.Status != "Completed")
+                                                        {
+                                                            using (Html.BeginForm("CancelAppointment", "Patient", FormMethod.Post))
+                                                            {
+                                                                <input type="hidden" name="appointmentId" value="@appt.AppointmentId" />
+                                                                <button type="submit" class="btn btn-sm btn-danger"
+                                                                        onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                                                                    Cancel
+                                                                </button>
+                                                            }
+                                                        }
+</tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                }
+                                else
+                                {
+                                    <div class="alert alert-info text-center">
+                                        You have no appointments yet.
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

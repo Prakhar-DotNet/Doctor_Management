@@ -1,0 +1,55 @@
+﻿@*@model IEnumerable<Doctor_Management.Controllers.AppointmentViewModel>*@
+
+@{
+    ViewBag.Title = "Manage Appointments";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="section-heading mb-5 mt-3 ms-3">Manage Appointments</h2>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Appointment Id</th>
+        <th>Doctor</th>
+        <th>Specialty</th>
+        <th>User</th>
+        <th>Email</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.AppointmentId</td>
+            <td>@item.DoctorName</td>
+            <td>@item.Specialty</td>
+            <td>@item.UserName</td>
+            <td>@item.UserEmail</td>
+            <td>@item.AppointmentDate</td>
+            <td>@item.Status</td>
+            <td>
+                <form method="post" action="/Admin/UpdateAppointmentStatus" style="display:inline;">
+                    <input type="hidden" name="appointmentId" value="@item.AppointmentId" />
+                    <input type="hidden" name="status" value="Completed" />
+                    <button type="submit"
+                            class="btn btn-success btn-sm"
+                            @(item.Status == "Completed" || item.Status == "Cancelled" ? "disabled" : "")>
+                        Complete
+                    </button>
+                </form>
+
+                <form method="post" action="/Admin/UpdateAppointmentStatus" style="display:inline;">
+                    <input type="hidden" name="appointmentId" value="@item.AppointmentId" />
+                    <input type="hidden" name="status" value="Cancelled" />
+                    <button type="submit"
+                            class="btn btn-danger btn-sm"
+                            @(item.Status == "Completed" || item.Status == "Cancelled" ? "disabled" : "")>
+                        Cancel
+                    </button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>

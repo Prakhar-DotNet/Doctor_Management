@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Add Doctor";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="section-heading mb-5 justify-content-center ms-3 mt-3">Add Doctor</h2>
+
+<form action="/Admin/AddDoctor" method="post" enctype="multipart/form-data">
+    <div class="form-group">
+        <label class="ms-3">Name</label>
+        <input type="text" name="Name" class="form-control ms-3 w-75" required />
+    </div>
+
+    <div class="form-group">
+        <label class="ms-3">Specialty</label>
+        <input type="text" name="Specialty" class="form-control ms-3 w-75" required />
+    </div>
+
+    <div class="form-group">
+        <label class="ms-3">Experience</label>
+        <input type="number" name="Experience" class="form-control ms-3 w-75" />
+    </div>
+
+    <div class="form-group">
+        <label class="ms-3">Contact</label>
+        <input type="text" name="Contact" class="form-control ms-3 w-75" />
+    </div>
+
+    <div class="form-group">
+        <label class="ms-3">Location</label>
+        <input type="text" name="Location" class="form-control ms-3 w-75" />
+    </div>
+
+    <div class="form-group">
+        <label class="ms-3">Profile Image</label>
+        <input type="file" name="ProfileImageFile" class="form-control ms-3 w-75" />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success ms-3 mt-2 mb-4" style="width:120px">Save</button>
+</form>

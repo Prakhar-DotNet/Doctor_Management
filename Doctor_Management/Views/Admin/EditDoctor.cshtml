@@ -1,0 +1,49 @@
+﻿@model Doctor_Management.Models.Doctor
+
+@{
+    ViewBag.Title = "Add Doctor";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<h2>Edit Doctor</h2>
+
+<form action="/Admin/EditDoctor" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="DoctorId" value="@Model.DoctorId" />
+
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="Name" value="@Model.Name" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Specialty</label>
+        <input type="text" name="Specialty" value="@Model.Specialty" class="form-control" required />
+    </div>
+
+    <div class="form-group">
+        <label>Experience</label>
+        <input type="number" name="Experience" value="@Model.Experience" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Contact</label>
+        <input type="text" name="Contact" value="@Model.Contact" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Location</label>
+        <input type="text" name="Location" value="@Model.Location" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Profile Image</label><br />
+        @if (!string.IsNullOrEmpty(Model.ProfileImage))
+        {
+            <img src="@Model.ProfileImage" width="80" height="80" style="border-radius:50%" /><br />
+        }
+        <input type="file" name="ProfileImageFile" class="form-control" />
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-success">Update</button>
+    <a href="/Admin/Doctors" class="btn btn-secondary">Cancel</a>
+</form>

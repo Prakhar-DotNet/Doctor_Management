@@ -1,0 +1,423 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap & jQuery JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <style>
+
+        :root {
+            --primary: #00A859;
+            --primary-dark: #0B6E4F;
+            --secondary: #4CB5F5;
+            --light-bg: #F8FAFC;
+            --dark-text: #333333;
+            --light-text: #6C757D;
+            --white: #FFFFFF;
+            --border-color: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.9rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-text);
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+
+            .nav-link:hover {
+                color: var(--primary);
+            }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+        }
+
+            .btn-primary:hover {
+                background-color: var(--primary-dark);
+                border-color: var(--primary-dark);
+            }
+
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+            .btn-outline-primary:hover {
+                background-color: var(--primary);
+                color: white;
+            }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23F0F7F4"/><path d="M0 0L100 100" stroke="%2300A859" stroke-width="1"/><path d="M100 0L0 100" stroke="%2300A859" stroke-width="1"/></svg>');
+            background-size: cover;
+            padding: 4rem 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Carousel Styles */
+        .medical-carousel {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-item {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            padding: 2rem;
+            color: white;
+        }
+
+        .carousel-caption {
+            text-align: left;
+            bottom: 20%;
+            left: 5%;
+            right: 5%;
+        }
+
+        .carousel-control-prev, .carousel-control-next {
+            width: 5%;
+        }
+
+        .carousel-indicators {
+            bottom: 10px;
+        }
+
+        /* Section Headings */
+        .section-heading {
+            position: relative;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+            .section-heading:after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 0;
+                width: 50px;
+                height: 3px;
+                background-color: var(--primary);
+            }
+
+        /* Card Styles */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+
+        .doctor-card .card-img-top {
+            height: 180px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+            footer a {
+                color: rgba(255, 255, 255, 0.8);
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+                footer a:hover {
+                    color: var(--primary);
+                }
+
+        /* Dashboard Styles */
+        .dashboard-nav {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+        }
+
+            .dashboard-nav .nav-link {
+                padding: 0.8rem 1rem;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+                color: var(--dark-text);
+            }
+
+                .dashboard-nav .nav-link.active {
+                    background-color: var(--primary);
+                    color: white;
+                }
+
+                .dashboard-nav .nav-link:hover {
+                    background-color: rgba(0, 168, 89, 0.1);
+                }
+
+        .stats-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+            .stats-card i {
+                font-size: 2.5rem;
+                color: var(--primary);
+                margin-bottom: 1rem;
+            }
+
+            .stats-card h2 {
+                font-weight: 700;
+                color: var(--primary);
+            }
+
+        /* Appointment List */
+        .appointment-item {
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            background-color: var(--white);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-confirmed {
+            background-color: rgba(0, 168, 89, 0.15);
+            color: var(--primary);
+        }
+
+        .status-pending {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: #FFC107;
+        }
+
+        .status-cancelled {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: #DC3545;
+        }
+
+        /* Form Styles */
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(0, 168, 89, 0.25);
+        }
+
+        /* Login/Signup Pages */
+        .auth-container {
+            max-width: 450px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 4px;
+            height: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @@keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* Responsive Adjustments */
+        @@media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .dashboard-nav {
+                margin-bottom: 1.5rem;
+            }
+
+            .carousel-item {
+                height: 300px;
+            }
+
+            .carousel-caption h2 {
+                font-size: 1.5rem;
+            }
+
+            .carousel-caption p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div>
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top ">
+            <div class="container">
+                <a class="navbar-brand" href="/Home/Index">MedConnect</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/Home/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#doctors">Doctors</a>
+                        </li>
+                      
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/AboutUs">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Home/ContactUs">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/AdminAccount/Login">Admin</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <a href="/Account/Login" class="btn btn-outline-primary me-2">Login</a>
+                        <a href="/Account/Register" class="btn btn-primary">Register</a>
+
+
+                       
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+        @RenderBody()
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 mb-4">
+                        <h3 class="text-white mb-4">MedConnect</h3>
+                        <p>Making healthcare accessible and convenient for everyone through our advanced appointment management system.</p>
+                        <div class="d-flex gap-3 mt-3">
+                            <a href="#"><i class="fab fa-facebook-f fa-lg"></i></a>
+                            <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                            <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4 mb-4">
+                        <h5 class="text-white mb-4">Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#">Home</a></li>
+                            <li class="mb-2"><a href="#doctors">Doctors</a></li>
+                            <li class="mb-2"><a href="#specialties">Specialties</a></li>
+                            <li class="mb-2"><a href="/Home/AboutUs">About Us</a></li>
+                            <li class="mb-2"><a href="/home/ContactUs">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-4 mb-4">
+                        <h5 class="text-white mb-4">Our Services</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#">Cardiology</a></li>
+                            <li class="mb-2"><a href="#">Neurology</a></li>
+                            <li class="mb-2"><a href="#">Pediatrics</a></li>
+                            <li class="mb-2"><a href="#">Dentistry</a></li>
+                            <li class="mb-2"><a href="#">More Specialties</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-4 mb-4">
+                        <h5 class="text-white mb-4">Contact Us</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Baheri, Bareilly</li>
+                            <li class="mb-2"><i class="fas fa-phone me-2"></i> 9219550800</li>
+                            <li class="mb-2"><i class="fas fa-envelope me-2"></i> pandeyprakhar828@gmail.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="mt-0 mb-4" style="border-color: rgba(255,255,255,0.1)">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <p class="mb-0">© 2025 MedConnect. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end mb-3">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms of Service</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
